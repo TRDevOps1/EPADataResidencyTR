@@ -1,6 +1,4 @@
-# ==========================================================
 # AMI LOOKUPS
-# ==========================================================
 
 # Latest Ubuntu 24.04 LTS AMI
 data "aws_ami" "ubuntu" {
@@ -45,9 +43,7 @@ data "aws_ami" "windows" {
 }
 
 
-# ==========================================================
 # SECURITY GROUPS
-# ==========================================================
 
 resource "aws_security_group" "ubuntu" {
   name        = "${var.project_name}-${var.environment}-ubuntu-sg"
@@ -89,9 +85,7 @@ resource "aws_security_group" "windows" {
 }
 
 
-# ==========================================================
 # UBUNTU SERVER
-# ==========================================================
 
 resource "aws_instance" "ubuntu" {
   ami           = data.aws_ami.ubuntu.id
@@ -110,9 +104,7 @@ resource "aws_instance" "ubuntu" {
 }
 
 
-# ==========================================================
 # WINDOWS SERVER
-# ==========================================================
 
 resource "aws_instance" "windows" {
   ami           = data.aws_ami.windows.id

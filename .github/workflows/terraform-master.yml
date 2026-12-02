@@ -98,7 +98,7 @@ jobs:
     # ------------------------------------------
     # MASTER DEPLOYMENT
     # Does not run for the PR.
-    # Runs only after: PR merged to master
+    # Runs only after: PR merged and approved to master
     # ------------------------------------------
 
   terraform-master-deploy:
