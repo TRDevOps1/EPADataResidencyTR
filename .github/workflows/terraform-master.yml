@@ -182,3 +182,29 @@ jobs:
             --force-new-deployment \
             --region "$AWS_REGION"
 
+
+      - name: Publish Deployment Success Metric
+        if: steps.ecs-deploy.outcome == 'success'
+        run: |
+          echo "Deployment successful - publishing DeploymentStatus=1"
+
+          aws cloudwatch put-metric-data \
+            --namespace "DevOpsDiploma" \
+            --metric-name "DeploymentStatus" \
+            --value 1 \
+            --unit Count \
+            --dimensions Environment=Production \
+            --region "$AWS_REGION"
+
+      - name: Publish Deployment Failure Metric
+        if: steps.ecs-deploy.outcome == 'failure'
+        run: |
+          echo "Deployment failed - publishing DeploymentStatus=0"
+
+          aws cloudwatch put-metric-data \
+            --namespace "DevOpsDiploma" \
+            --metric-name "DeploymentStatus" \
+            --value 0 \
+            --unit Count \
+            --dimensions Environment=Production \
+            --region "$AWS_REGION"
