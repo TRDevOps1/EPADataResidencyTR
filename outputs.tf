@@ -1,6 +1,4 @@
-###############################################################################
 # Web Application
-###############################################################################
 
 output "website_url" {
   description = "Web application URL"
@@ -12,9 +10,7 @@ output "website_dns_name" {
   value       = module.webapp.dns_name
 }
 
-###############################################################################
 # Network
-###############################################################################
 
 output "vpc_id" {
   description = "ID of the shared VPC"
@@ -31,9 +27,7 @@ output "private_subnet_ids" {
   value       = module.network.private_subnet_ids
 }
 
-###############################################################################
 # Active Directory Domain Controller
-###############################################################################
 
 output "domain_controller_instance_id" {
   description = "EC2 instance ID of the domain controller"
@@ -45,9 +39,7 @@ output "domain_controller_private_ip" {
   value       = module.domain_controller.private_ip
 }
 
-###############################################################################
 # Amazon FSx for Windows File Server
-###############################################################################
 
 output "fsx_id" {
   description = "Amazon FSx file-system ID"
