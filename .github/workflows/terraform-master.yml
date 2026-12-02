@@ -182,7 +182,3 @@ jobs:
             --force-new-deployment \
             --region "$AWS_REGION"
 
-          aws ecs wait services-stable \
-            --cluster "$ECS_CLUSTER" \
-            --services "$ECS_SERVICE" \
-            --region "$AWS_REGION"
