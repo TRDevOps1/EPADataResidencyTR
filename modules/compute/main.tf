@@ -52,9 +52,9 @@ resource "aws_security_group" "ubuntu" {
 
   egress {
     description = "Allow outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -72,9 +72,9 @@ resource "aws_security_group" "windows" {
 
   egress {
     description = "Allow outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -88,14 +88,29 @@ resource "aws_security_group" "windows" {
 # UBUNTU SERVER
 
 resource "aws_instance" "ubuntu" {
+
   ami           = data.aws_ami.ubuntu.id
   instance_type = var.ubuntu_instance_type
-
-  subnet_id = var.private_subnet_ids[0]
+  subnet_id     = var.private_subnet_ids[0]
 
   vpc_security_group_ids = [
     aws_security_group.ubuntu.id
   ]
+
+  monitoring = true
+
+  ebs_optimized = true
+
+  # Enforce IMDSv2
+  metadata_options {
+    http_endpoint = "enabled"
+    http_tokens   = "required"
+  }
+
+  # Encrypt root EBS volume
+  root_block_device {
+    encrypted = true
+  }
 
   tags = {
     Name        = "${var.project_name}-${var.environment}-ubuntu"
@@ -107,6 +122,7 @@ resource "aws_instance" "ubuntu" {
 # WINDOWS SERVER
 
 resource "aws_instance" "windows" {
+
   ami           = data.aws_ami.windows.id
   instance_type = var.windows_instance_type
 
@@ -115,6 +131,20 @@ resource "aws_instance" "windows" {
   vpc_security_group_ids = [
     aws_security_group.windows.id
   ]
+
+  monitoring = true
+
+  ebs_optimized = true
+
+  metadata_options {
+    http_endpoint = "enabled"
+    http_tokens   = "required"
+  }
+
+  # Encrypt root EBS volume
+  root_block_device {
+    encrypted = true
+  }
 
   tags = {
     Name        = "${var.project_name}-${var.environment}-windows"
