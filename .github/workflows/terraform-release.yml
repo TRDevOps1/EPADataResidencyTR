@@ -1,4 +1,4 @@
-name: Terraform - Test and Release
+name: Terraform - Release
 
 on:
   push:
@@ -52,6 +52,14 @@ jobs:
       - name: Terraform Validate
         run: terraform validate
 
+      - name: Checkov Terraform Security Scan
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+          framework: terraform
+          soft_fail: true
+          output_format: cli
+      
       - name: Terraform Test
         run: terraform test
 
