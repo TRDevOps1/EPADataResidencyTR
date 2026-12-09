@@ -97,8 +97,9 @@ jobs:
 
     # ------------------------------------------
     # MASTER DEPLOYMENT
-    # Does not run for the PR.
-    # Runs only after: PR merged and approved to master
+    # Ensures only reviewed and approved changes
+    # can be deployed to production.
+    # Prevents unvalidated or unauthorised deployments.
     # ------------------------------------------
 
   terraform-master-deploy:
