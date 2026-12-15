@@ -2,9 +2,6 @@ aws_region   = "eu-central-2"
 project_name = "swiss-ds"
 environment  = "poc"
 
-#instance_count = 2
-#instance_type  = "t3.micro"
-
 vpc_cidr = "10.20.0.0/16"
 
 domain_name         = "aig.poc.com"
