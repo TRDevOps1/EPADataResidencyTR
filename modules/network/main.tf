@@ -12,9 +12,8 @@ locals {
   )
 }
 
-############################
+
 # VPC
-############################
 
 resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
@@ -35,9 +34,8 @@ resource "aws_internet_gateway" "main" {
   }
 }
 
-############################
+
 # Public subnets
-############################
 
 resource "aws_subnet" "public" {
   count = 2
@@ -59,9 +57,8 @@ resource "aws_subnet" "public" {
   }
 }
 
-############################
+
 # Private subnets
-############################
 
 resource "aws_subnet" "private" {
   count = 2
@@ -83,9 +80,8 @@ resource "aws_subnet" "private" {
   }
 }
 
-############################
+
 # Public route table
-############################
 
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
@@ -109,9 +105,7 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-############################
 # NAT Gateway
-############################
 
 resource "aws_eip" "nat" {
   domain = "vpc"
@@ -138,9 +132,7 @@ resource "aws_nat_gateway" "main" {
   }
 }
 
-############################
 # Private route table
-############################
 
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
